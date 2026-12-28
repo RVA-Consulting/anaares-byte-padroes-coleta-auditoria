@@ -1,0 +1,19 @@
+{
+  "name": "plano_amostragem",
+  "title": "Plano de amostragem mensal",
+  "description": "Uma linha por município, mês e tipo de ponto, com o número mínimo de amostras que o plano exige. Atende ao teste T02.",
+  "version": "1.0",
+  "dialect": { "delimiter": ";", "encoding": "utf-8" },
+  "missingValues": [""],
+  "primaryKey": ["cod_municipio_ibge", "ano_mes", "tipo_ponto"],
+  "fields": [
+    { "name": "cod_municipio_ibge", "title": "Município (código IBGE)", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{7}$" } },
+    { "name": "ano_mes", "title": "Mês de referência", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" } },
+    { "name": "tipo_ponto", "title": "Tipo de ponto", "type": "string",
+      "constraints": { "required": true, "enum": ["SAIDA_TRATAMENTO", "RESERVATORIO", "REDE"] } },
+    { "name": "amostras_minimas", "title": "Amostras mínimas no mês", "type": "integer",
+      "constraints": { "required": true, "minimum": 1 } }
+  ]
+}

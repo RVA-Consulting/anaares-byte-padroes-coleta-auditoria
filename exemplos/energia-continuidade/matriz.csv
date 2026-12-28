@@ -1,0 +1,16 @@
+id_teste;pergunta_auditoria;criterio;evidencia;arquivo;campo;uso_no_procedimento;obrigatorio;dado_pessoal
+T01;O DEC/FEC informado difere em mais de 1% do recalculado a partir das interrupções?;Regras de apuração dos indicadores de continuidade (setor elétrico: PRODIST Módulo 8);dado primário;ambos;cod_conjunto;agrupar as interrupções por conjunto;sim;não
+T01;;;dado primário;interrupcoes;inicio;calcular a duração (fim − início);sim;não
+T01;;;dado primário;interrupcoes;fim;calcular a duração (fim − início);sim;não
+T01;;;dado primário;interrupcoes;consumidores_afetados;somar unidades × horas (DEC) e unidades (FEC);sim;não
+T01;;;dado primário;interrupcoes;expurgo;excluir do cálculo as interrupções expurgadas;sim;não
+T01;;;cadastro;indicadores_conjunto;consumidores;denominador do DEC e do FEC;sim;não
+T01;;;dado agregado;indicadores_conjunto;dec_informado;valor a conferir;sim;não
+T01;;;dado agregado;indicadores_conjunto;fec_informado;valor a conferir;sim;não
+T01;;;cadastro;ambos;cnpj_distribuidora;identificar a distribuidora;sim;não
+T01;;;cadastro;indicadores_conjunto;ano_mes;período de referência;sim;não
+T02;A parcela de horas expurgadas por conjunto passa de 20%?;Hipóteses de expurgo previstas na norma de continuidade;dado primário;interrupcoes;motivo_expurgo;classificar e amostrar expurgos para pedir comprovação;condicional;não
+T02;;;dado primário;interrupcoes;id_interrupcao;pedir os documentos da interrupção específica;sim;não
+T03;A duração informada bate com fim − início?;Integridade do registro de interrupções;dado primário;interrupcoes;duracao_min;comparar com fim − início;sim;não
+T03;;;dado primário;interrupcoes;tipo;separar programadas e não programadas na análise;sim;não
+T03;;;dado primário;interrupcoes;causa;priorizar a amostra por causa (ex.: vegetação recorrente);sim;não

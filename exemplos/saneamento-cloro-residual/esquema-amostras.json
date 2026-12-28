@@ -1,0 +1,39 @@
+{
+  "name": "amostras_cloro",
+  "title": "Amostras de cloro residual livre",
+  "description": "Uma linha por amostra prevista no plano de amostragem do mês, analisada ou não. Atende aos testes T01 e T02.",
+  "version": "1.0",
+  "dialect": { "delimiter": ";", "encoding": "utf-8" },
+  "missingValues": [""],
+  "primaryKey": ["id_amostra"],
+  "fields": [
+    { "name": "id_amostra", "title": "Identificador da amostra", "type": "string",
+      "description": "Código único da amostra no sistema do prestador (o mesmo do laudo).",
+      "constraints": { "required": true, "maxLength": 30 } },
+    { "name": "cnpj_prestador", "title": "CNPJ do prestador", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{14}$" } },
+    { "name": "cod_municipio_ibge", "title": "Município (código IBGE)", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{7}$" } },
+    { "name": "cod_ponto", "title": "Ponto de coleta", "type": "string",
+      "description": "Código do ponto, conforme cadastro de pontos de coleta enviado à agência.",
+      "constraints": { "required": true, "maxLength": 20 } },
+    { "name": "tipo_ponto", "title": "Tipo de ponto", "type": "string",
+      "description": "SAIDA_TRATAMENTO = saída da estação; RESERVATORIO; REDE = rede de distribuição.",
+      "constraints": { "required": true, "enum": ["SAIDA_TRATAMENTO", "RESERVATORIO", "REDE"] } },
+    { "name": "data_hora_coleta", "title": "Data e hora da coleta", "type": "datetime",
+      "description": "Horário de Brasília (AAAA-MM-DDTHH:MM:SS).", "constraints": { "required": true } },
+    { "name": "situacao", "title": "Situação", "type": "string",
+      "description": "ANALISADA = há resultado; NAO_REALIZADA = a amostra do plano não foi coletada ou se perdeu.",
+      "constraints": { "required": true, "enum": ["ANALISADA", "NAO_REALIZADA"] } },
+    { "name": "cloro_residual_livre", "title": "Cloro residual livre", "type": "number", "unit": "mg/L",
+      "description": "Resultado da análise. Vazio quando situacao = NAO_REALIZADA.",
+      "constraints": { "minimum": 0 } }
+  ],
+  "x-regras": [
+    { "id": "R01", "tipo": "condicional", "se": { "campo": "situacao", "valores": ["ANALISADA"] },
+      "entao_obrigatorios": ["cloro_residual_livre"], "gravidade": "erro",
+      "descricao": "Amostra analisada precisa do resultado de cloro" },
+    { "id": "R02", "tipo": "faixa", "campo": "cloro_residual_livre", "maximo": 10, "gravidade": "alerta",
+      "descricao": "Cloro acima de 10 mg/L é raro: confirme o resultado e a unidade (mg/L)" }
+  ]
+}

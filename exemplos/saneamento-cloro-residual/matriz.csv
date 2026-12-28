@@ -1,0 +1,11 @@
+id_teste;pergunta_auditoria;criterio;evidencia;arquivo;campo;uso_no_procedimento;obrigatorio;dado_pessoal
+T01;Alguma amostra da distribuição ficou fora de 0,2–5 mg/L de cloro residual livre?;Padrão de potabilidade (Portaria GM/MS nº 888/2021);dado primário;amostras_cloro;cloro_residual_livre;comparar com mínimo e máximo;condicional;não
+T01;;;dado primário;ambos;tipo_ponto;separar saída do tratamento e distribuição (no plano: mínimo por tipo);sim;não
+T01;;;dado primário;amostras_cloro;cod_ponto;localizar pontos com resultados recorrentes fora da faixa;sim;não
+T01;;;dado primário;amostras_cloro;data_hora_coleta;datar o achado e verificar recorrência;sim;não
+T01;;;dado primário;amostras_cloro;id_amostra;pedir o laudo da amostra específica;sim;não
+T01;;;cadastro;ambos;cod_municipio_ibge;agrupar por município;sim;não
+T01;;;cadastro;amostras_cloro;cnpj_prestador;identificar o prestador;sim;não
+T02;O número de amostras analisadas atinge o mínimo do plano?;Plano de amostragem (Portaria GM/MS nº 888/2021 e plano aprovado);dado primário;amostras_cloro;situacao;contar só as analisadas;sim;não
+T02;;;cadastro;plano_amostragem;amostras_minimas;mínimo exigido por município, mês e tipo de ponto;sim;não
+T02;;;cadastro;plano_amostragem;ano_mes;período de referência;sim;não

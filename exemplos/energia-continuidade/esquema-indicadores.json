@@ -1,0 +1,28 @@
+{
+  "name": "indicadores_conjunto",
+  "title": "Indicadores DEC e FEC informados por conjunto e mês",
+  "description": "Uma linha por conjunto e mês. Traz o número de unidades consumidoras e os valores que a distribuidora apurou. Atende ao teste T01.",
+  "version": "1.0",
+  "dialect": { "delimiter": ";", "encoding": "utf-8" },
+  "missingValues": [""],
+  "primaryKey": ["cnpj_distribuidora", "cod_conjunto", "ano_mes"],
+  "fields": [
+    { "name": "cnpj_distribuidora", "title": "CNPJ da distribuidora", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{14}$" } },
+    { "name": "cod_conjunto", "title": "Conjunto de unidades consumidoras", "type": "string",
+      "constraints": { "required": true, "pattern": "^\\d{1,6}$" } },
+    { "name": "ano_mes", "title": "Mês de referência", "type": "string", "description": "AAAA-MM",
+      "constraints": { "required": true, "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" } },
+    { "name": "consumidores", "title": "Unidades consumidoras do conjunto", "type": "integer",
+      "description": "Total de unidades consumidoras faturadas no conjunto no mês.",
+      "constraints": { "required": true, "minimum": 1 } },
+    { "name": "dec_informado", "title": "DEC apurado pela distribuidora", "type": "number", "unit": "h",
+      "constraints": { "required": true, "minimum": 0 } },
+    { "name": "fec_informado", "title": "FEC apurado pela distribuidora", "type": "number", "unit": "interrupções",
+      "constraints": { "required": true, "minimum": 0 } }
+  ],
+  "x-regras": [
+    { "id": "R05", "tipo": "faixa", "campo": "dec_informado", "maximo": 72, "gravidade": "alerta",
+      "descricao": "DEC mensal acima de 72 h: confirme" }
+  ]
+}

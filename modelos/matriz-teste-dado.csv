@@ -1,0 +1,2 @@
+id_teste;pergunta_auditoria;criterio;evidencia;arquivo;campo;uso_no_procedimento;obrigatorio;dado_pessoal
+T01;(pergunta que mostra se o critério foi cumprido);(norma e artigo);dado primário;(nome do arquivo);(nome_do_campo);(para que o procedimento usa o campo);sim;não

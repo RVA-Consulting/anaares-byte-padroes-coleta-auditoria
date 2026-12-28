@@ -1,0 +1,79 @@
+{
+  "name": "nome_do_arquivo",
+  "title": "Título legível do conjunto de dados",
+  "description": "O que é uma linha deste arquivo e quais testes ele atende (ex.: T01, T02).",
+  "version": "0.1",
+  "dialect": { "delimiter": ";", "encoding": "utf-8" },
+  "missingValues": [""],
+  "primaryKey": ["id_registro"],
+  "fields": [
+    {
+      "name": "id_registro",
+      "title": "Identificador do registro",
+      "type": "string",
+      "description": "Código único do registro no sistema do regulado.",
+      "constraints": { "required": true, "maxLength": 40 }
+    },
+    {
+      "name": "cnpj_regulado",
+      "title": "CNPJ do regulado",
+      "type": "string",
+      "description": "Somente os 14 dígitos, sem pontuação.",
+      "constraints": { "required": true, "pattern": "^\\d{14}$" }
+    },
+    {
+      "name": "cod_municipio_ibge",
+      "title": "Município (código IBGE)",
+      "type": "string",
+      "description": "Código IBGE de 7 dígitos.",
+      "constraints": { "required": true, "pattern": "^\\d{7}$" }
+    },
+    {
+      "name": "data_evento",
+      "title": "Data do evento",
+      "type": "date",
+      "description": "Data em que o fato ocorreu (AAAA-MM-DD).",
+      "constraints": { "required": true }
+    },
+    {
+      "name": "categoria",
+      "title": "Categoria",
+      "type": "string",
+      "description": "Código da categoria, conforme tabela da ficha.",
+      "constraints": { "required": true, "enum": ["A", "B", "C"] }
+    },
+    {
+      "name": "valor_medido",
+      "title": "Valor medido",
+      "type": "number",
+      "unit": "(unidade)",
+      "description": "Medida a ser conferida pelo teste.",
+      "constraints": { "required": true, "minimum": 0 }
+    },
+    {
+      "name": "observacao",
+      "title": "Observação",
+      "type": "string",
+      "description": "Obrigatória quando a categoria for C.",
+      "constraints": { "maxLength": 500 }
+    }
+  ],
+  "x-regras": [
+    {
+      "id": "R01",
+      "tipo": "condicional",
+      "se": { "campo": "categoria", "valores": ["C"] },
+      "entao_obrigatorios": ["observacao"],
+      "gravidade": "erro",
+      "descricao": "Registros da categoria C precisam de observação"
+    },
+    {
+      "id": "R02",
+      "tipo": "faixa",
+      "campo": "valor_medido",
+      "maximo": 1000,
+      "gravidade": "alerta",
+      "descricao": "Valor muito alto: confirme antes de enviar"
+    }
+  ]
+}
